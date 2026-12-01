@@ -15,15 +15,15 @@
         "guzzlehttp/guzzle": "8.6.0"
     },
     "require-dev": {
-        "ergebnis/composer-normalize": "2.58.0",
+        "ergebnis/composer-normalize": "2.59.0",
         "laravel/pint": "1.32.3",
         "pestphp/pest": "3.8.7",
         "phpmd/phpmd": "3.0.0",
         "phpstan/extension-installer": "1.4.3",
         "phpstan/phpstan": "2.3.7",
-        "phpstan/phpstan-phpunit": "2.1.2",
+        "phpstan/phpstan-phpunit": "2.1.4",
         "phpunit/phpunit": "11.5.56",
-        "rector/rector": "2.8.5",
+        "rector/rector": "2.9.2",
         "roave/security-advisories": "dev-latest"
     },
     "minimum-stability": "stable",
