@@ -1,5 +1,18 @@
 # Changelog
 
+## [3.0.19](https://github.com/alrayyes/pipeline-analytics-sdk-php/compare/v3.0.18...v3.0.19) (2026-12-01)
+
+
+### Bug Fixes
+
+* bump ergebnis/composer-normalize from 2.56.0 to 2.57.0 ([#175](https://github.com/alrayyes/pipeline-analytics-sdk-php/issues/175)) ([32d0168](https://github.com/alrayyes/pipeline-analytics-sdk-php/commit/32d0168a903a28689cc01d92e76d297fccac43fc))
+* bump ergebnis/composer-normalize from 2.57.0 to 2.58.0 ([#179](https://github.com/alrayyes/pipeline-analytics-sdk-php/issues/179)) ([1931b06](https://github.com/alrayyes/pipeline-analytics-sdk-php/commit/1931b0695c150ffac1d3b48aba6dcfb96fa5b62e))
+* bump guzzlehttp/guzzle from 8.3.1 to 8.5.0 ([#177](https://github.com/alrayyes/pipeline-analytics-sdk-php/issues/177)) ([a28db38](https://github.com/alrayyes/pipeline-analytics-sdk-php/commit/a28db384430865364de6bb2e327e21276ec523c2))
+* bump guzzlehttp/guzzle from 8.5.0 to 8.6.0 ([#180](https://github.com/alrayyes/pipeline-analytics-sdk-php/issues/180)) ([85829cc](https://github.com/alrayyes/pipeline-analytics-sdk-php/commit/85829cc8d1e24cca72ce4ec7d078eb6d7fb8e52d))
+* bump laravel/pint from 1.32.1 to 1.32.3 ([#176](https://github.com/alrayyes/pipeline-analytics-sdk-php/issues/176)) ([b56dd46](https://github.com/alrayyes/pipeline-analytics-sdk-php/commit/b56dd4653dfa5e5f2fb7386bd21f1fe9024f1732))
+* bump phpstan/phpstan ([#178](https://github.com/alrayyes/pipeline-analytics-sdk-php/issues/178)) ([be9a296](https://github.com/alrayyes/pipeline-analytics-sdk-php/commit/be9a2967eb8bf14721b9827b6a74742ade867904))
+* bump the static-analysis group with 3 updates ([#174](https://github.com/alrayyes/pipeline-analytics-sdk-php/issues/174)) ([ea00b87](https://github.com/alrayyes/pipeline-analytics-sdk-php/commit/ea00b87559311ad4f771cf1c911256f4c35589f4))
+
 ## [3.0.18](https://github.com/alrayyes/pipeline-analytics-sdk-php/compare/v3.0.17...v3.0.18) (2026-11-05)
 
 
