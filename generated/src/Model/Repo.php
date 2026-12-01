@@ -521,7 +521,7 @@ class Repo implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets ingestion_status_reason
      *
-     * @param string|null $ingestion_status_reason Set when ingestionStatus is degraded.
+     * @param string|null $ingestion_status_reason Set when ingestionStatus is degraded. A token the forge's error repeats reads \"[redacted]\".
      *
      * @return self
      */
