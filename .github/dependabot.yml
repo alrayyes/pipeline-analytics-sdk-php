@@ -5,10 +5,12 @@ updates:
     schedule:
       interval: weekly
     commit-message:
-      # Ships in the published package - a bump here is a change to what
-      # ships whether or not it's security-relevant, so fix: cuts a patch
-      # the same way any other fix does (rules/releases.md).
+      # A `require` bump changes what the published package pulls in, so
+      # it's fix: and cuts a patch, security-relevant or not
+      # (rules/release-bots.md). A `require-dev` bump ships nothing, so it's
+      # chore: and cuts no release.
       prefix: fix
+      prefix-development: chore
     groups:
       # Rector runs on classes from the phpstan phar, and each Rector
       # release requires a minimum phpstan. Pinned exactly, neither can

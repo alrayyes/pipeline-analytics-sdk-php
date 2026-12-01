@@ -147,6 +147,10 @@ repo deliberately doesn't declare one (Composer/Packagist resolve versions
 from Git tags, not the manifest), so that update is a no-op and the tag is
 what actually matters.
 
+A `chore:` commit cuts no release. release-please's PHP strategy would cut
+one, so `release-please-config.json` hides that section, and `release.yml`
+passes no `release-type` input, which would make the action ignore the file.
+
 ## Dependabot merges
 
 Dependabot pull requests arm auto-merge themselves, under `RELEASE_TOKEN`. A
