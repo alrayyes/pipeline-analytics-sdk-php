@@ -11,6 +11,7 @@ src/Configuration.php
 src/FormDataProcessor.php
 src/HeaderSelector.php
 src/Model/ApiToken.php
+src/Model/ApplyForgeToken200Response.php
 src/Model/BranchEntry.php
 src/Model/BranchList.php
 src/Model/CategoryCount.php
@@ -57,6 +58,7 @@ src/Model/SettingsValues.php
 src/Model/StageFailureCount.php
 src/Model/Step.php
 src/Model/StepQuarantine.php
+src/Model/TokenReplacement.php
 src/Model/Trend.php
 src/Model/UnhealthyStepsList.php
 src/Model/UsageEntry.php
