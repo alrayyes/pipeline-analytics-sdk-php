@@ -1,5 +1,12 @@
 # Changelog
 
+## [3.0.20](https://github.com/alrayyes/pipeline-analytics-sdk-php/compare/v3.0.19...v3.0.20) (2026-12-01)
+
+
+### Bug Fixes
+
+* regenerate client from pipeline-analytics openapi.yaml ([#187](https://github.com/alrayyes/pipeline-analytics-sdk-php/issues/187)) ([77da9c8](https://github.com/alrayyes/pipeline-analytics-sdk-php/commit/77da9c870153ab7157f7f897c665e2f2f54521d6))
+
 ## [3.0.19](https://github.com/alrayyes/pipeline-analytics-sdk-php/compare/v3.0.18...v3.0.19) (2026-12-01)
 
 
