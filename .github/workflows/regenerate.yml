@@ -56,7 +56,15 @@ jobs:
         if: steps.bump.outputs.changed == 'true'
         id: classify
         run: |
-          if oasdiff breaking /tmp/before.yaml openapi/openapi.yaml --fail-on ERR > /tmp/breaking.txt 2>&1; then
+          # info.version is pipeline-analytics' release number, not part of
+          # its contract: blank it on both sides so a release-only spec
+          # change doesn't read as a contract change and cut an SDK release.
+          sed '0,/^  version:.*/s//  version: "0"/' /tmp/before.yaml > /tmp/spec-before.yaml
+          sed '0,/^  version:.*/s//  version: "0"/' openapi/openapi.yaml > /tmp/spec-after.yaml
+          if [ -z "$(oasdiff diff /tmp/spec-before.yaml /tmp/spec-after.yaml -f json)" ]; then
+            echo "unchanged=true" >> "$GITHUB_OUTPUT"
+          fi
+          if oasdiff breaking /tmp/spec-before.yaml /tmp/spec-after.yaml --fail-on ERR > /tmp/breaking.txt 2>&1; then
             echo "breaking=false" >> "$GITHUB_OUTPUT"
           else
             echo "breaking=true" >> "$GITHUB_OUTPUT"
@@ -75,7 +83,12 @@ jobs:
         if: steps.bump.outputs.changed == 'true'
         id: message
         run: |
-          if [ "${{ steps.classify.outputs.breaking }}" = "true" ]; then
+          if [ "${{ steps.classify.outputs.unchanged }}" = "true" ]; then
+            {
+              echo "title=chore: regenerate client from pipeline-analytics openapi.yaml"
+              echo "body=Only info.version changed, so the contract is the same."
+            } >> "$GITHUB_OUTPUT"
+          elif [ "${{ steps.classify.outputs.breaking }}" = "true" ]; then
             {
               echo "title=fix!: regenerate client from pipeline-analytics openapi.yaml"
               echo "body<<EOF"
