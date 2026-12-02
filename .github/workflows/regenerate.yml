@@ -61,7 +61,9 @@ jobs:
           # change doesn't read as a contract change and cut an SDK release.
           sed '0,/^  version:.*/s//  version: "0"/' /tmp/before.yaml > /tmp/spec-before.yaml
           sed '0,/^  version:.*/s//  version: "0"/' openapi/openapi.yaml > /tmp/spec-after.yaml
-          if [ -z "$(oasdiff diff /tmp/spec-before.yaml /tmp/spec-after.yaml -f json)" ]; then
+          diff_json=$(oasdiff diff /tmp/spec-before.yaml /tmp/spec-after.yaml -f json)
+          # Newer oasdiff prints {} for no difference, older prints nothing.
+          if [ -z "$diff_json" ] || [ "$diff_json" = "{}" ]; then
             echo "unchanged=true" >> "$GITHUB_OUTPUT"
           fi
           if oasdiff breaking /tmp/spec-before.yaml /tmp/spec-after.yaml --fail-on ERR > /tmp/breaking.txt 2>&1; then
@@ -86,7 +88,7 @@ jobs:
           if [ "${{ steps.classify.outputs.unchanged }}" = "true" ]; then
             {
               echo "title=chore: regenerate client from pipeline-analytics openapi.yaml"
-              echo "body=Only info.version changed, so the contract is the same."
+              echo "body=No contract change, info.version aside."
             } >> "$GITHUB_OUTPUT"
           elif [ "${{ steps.classify.outputs.breaking }}" = "true" ]; then
             {
